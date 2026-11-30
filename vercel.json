@@ -1,9 +1,24 @@
 {
-    "redirects": [
-      {
-        "source": "/merch",
-        "destination": "https://buy.stripe.com/6oU00kcmD8WQ3rnaewgA800",
-        "permanent": false
-      }
-    ]
-  }
+  "redirects": [
+    {
+      "source": "/merch",
+      "destination": "https://buy.stripe.com/6oU00kcmD8WQ3rnaewgA800",
+      "permanent": false
+    },
+    {
+      "source": "/mockup",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mockup/about",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/mockup/shoots/:slug",
+      "destination": "/shoots/:slug",
+      "permanent": true
+    }
+  ]
+}

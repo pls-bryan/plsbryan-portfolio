@@ -1,0 +1,7 @@
+---
+import { shoots } from '../../../lib/portfolio';
+export function getStaticPaths() {
+  return shoots.map(shoot => ({ params: { slug: shoot.slug } }));
+}
+return Astro.redirect(`/shoots/${Astro.params.slug}`, 301);
+---

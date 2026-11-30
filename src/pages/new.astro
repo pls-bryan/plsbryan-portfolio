@@ -1,0 +1,336 @@
+---
+/**
+ * FRONTMATTER: runs at build/dev time (Node), not in the browser.
+ * - Reads your /public images
+ * - Builds data for Shoot/Slide components
+ * - Exposes arrays you can map over in the template below
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+
+// Import any components you'll render on this page.
+// (If you don't use Slide yet, remove that import.)
+import Shoot from '../components/shoot_component.astro';
+
+
+/* ============================================================
+   CONFIG — tweak these to match your project
+   ============================================================ */
+
+// Absolute path to your project root on disk.
+const ROOT = process.cwd();
+
+// Where your static assets live (everything in /public is served as-is)
+const PUBLIC_DIR = path.join(ROOT, 'public');
+
+// Folder containing all shoot folders, e.g.:
+// public/images/shoots/<each-shoot-folder>/{image files}
+const SHOOTS_DIR = path.join(PUBLIC_DIR, 'images');
+
+// Optional: a folder of featured images for your Swiper,
+// e.g. public/images/featured/{slide files}
+const FEATURED_DIR = path.join(PUBLIC_DIR, 'featured');
+
+// File extensions we consider as images
+const IMAGE_EXT_RE = /\.(avif|webp|jpe?g|png|gif)$/i;
+
+// Helper: turn "desert-light" into "Desert Light"
+const titleize = (slug) =>
+  slug
+    .slice(2)
+    .replace(/[_]+/g, ' ')
+    .trim()
+    /*.replace(/\b\w/g, (c) => c.toUpperCase());*/
+
+/* ============================================================
+   UTILS — safe readers so dev server doesn't crash if folders
+   are missing while you scaffold
+   ============================================================ */
+
+function safeReadDirSync(dir) {
+  try {
+    return fs.readdirSync(dir);
+  } catch {
+    return []; // folder doesn't exist yet; return empty
+  }
+}
+
+function isDirectory(fullPath) {
+  try {
+    return fs.statSync(fullPath).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+/* ============================================================
+   BUILD SHOOTS ARRAY
+   - Each subfolder in /public/images/shoots is one shoot
+   - We collect its images and build public URLs
+   ============================================================ */
+
+const shootDirs = safeReadDirSync(SHOOTS_DIR)
+  .filter((name) => isDirectory(path.join(SHOOTS_DIR, name)));
+
+const featuredDirs = safeReadDirSync(FEATURED_DIR)
+.filter((name) => isDirectory(path.join(FEATURED_DIR, name)));
+
+// Adjust sorting here if needed (e.g., newest first)
+// shootDirs.sort((a, b) => b.localeCompare(a)); // reverse alpha
+shootDirs.sort(); // simple alpha by default
+
+featuredDirs.sort();
+
+const shoots = shootDirs.map((dir) => {
+  const full = path.join(SHOOTS_DIR, dir);
+
+  // Read and filter image files in this shoot folder
+  const files = safeReadDirSync(full)
+    .filter((f) => IMAGE_EXT_RE.test(f))
+    .sort(); // tweak sorting if you want 01,02,... order
+
+  // Build public URLs for <img src="..."> (anything under /public is served from “/”)
+  const images = files.map((f) => `/images/${dir}/${f}`);
+
+  // Choose a cover image (first one by default)
+  const cover = images[0] ?? null;
+
+  return {
+    slug: dir,                 // e.g. "desert-light"
+    title: titleize(dir),      // e.g. "Desert Light"
+    images,                    // array of public URLs
+    cover,                     // first image (optional)
+  };
+});
+
+const featured_shoots = featuredDirs.map((dir) => {
+  const full = path.join(FEATURED_DIR, dir);
+
+  // Read and filter image files in this shoot folder
+  const files = safeReadDirSync(full)
+    .filter((f) => IMAGE_EXT_RE.test(f))
+    .sort(); // tweak sorting if you want 01,02,... order
+
+  // Build public URLs for <img src="..."> (anything under /public is served from “/”)
+  const featured_images = files.map((f) => `/featured/${dir}/${f}`);
+
+  // Choose a cover image (first one by default)
+  const cover = featured_images[0] ?? null;
+
+  const template = parseInt(dir.slice(-1)); // get the last character of the directory name
+
+  return {
+    slug: dir,                 // e.g. "desert-light"
+    title: titleize(dir),      // e.g. "Desert Light"
+    featured_images,                    // array of public URLs
+    cover,                     // first image (optional)
+    template,
+  };
+});
+
+/* ============================================================
+   FEATURED SLIDES (for Swiper)
+   - Option A: auto-discover from a folder
+   - Option B: hardcode an array if you prefer full control
+   ============================================================ */
+
+// Option A (folder-based): read all images under /public/images/featured
+/*
+const featuredSlidesAuto = safeReadDirSync(FEATURED_DIR)
+  .filter((f) => IMAGE_EXT_RE.test(f))
+  .sort()
+  .map((f) => ({
+    src: `/images/featured/${f}`,
+    alt: f.replace(IMAGE_EXT_RE, '').replace(/[-_]+/g, ' '),
+  }));
+*/
+
+
+// Option B (manual): uncomment & edit if you want to control order/captions precisely
+/*
+const featuredSlidesManual = [
+  { src: '/images/featured/01.jpg', alt: 'Desert Muse' },
+  { src: '/images/featured/02.jpg', alt: 'Studio Glow' },
+];
+*/
+
+// Choose which source to use for your template below:
+//const featuredSlides = featuredSlidesAuto; // or featuredSlidesManual
+
+/* ============================================================
+   EXPORT WHAT YOU'LL USE IN THE TEMPLATE
+   - Now you can map over {shoots} and {featuredSlides}
+   - Example in template:
+     {shoots.map(s => <Shoot title={s.title} images={s.images} />)}
+     {featuredSlides.map(slide => <Slide src={slide.src} alt={slide.alt} />)}
+   ============================================================ */
+
+export { shoots, Shoot, featured_shoots};
+
+console.log(shoots[0].images[0]);
+
+/**/
+
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLS Photography</title>
+    <link rel="icon" type="image/svg" href="/graphics/pls_logo_white.png">
+    <link rel="stylesheet" href="/styles.css">
+  <Analytics />
+
+</head>
+
+<body class="new-portfolio">
+    <header class="new-header">
+        <a class="new-contact" href="mailto:mailto@bryanammons.me">Contact</a>
+        <a class="new-logo" href="/new" aria-label="PLS home">
+            <img src="/graphics/pls_logo_white.png" alt="PLS" width="209" height="233">
+        </a>
+        <nav class="new-nav" aria-label="Portfolio disciplines">
+            <a href="#collection-text">Photography</a>
+            <a class="new-design" href="/new/design">Design</a>
+        </nav>
+    </header>
+    <main>
+        <section class="new-hero" aria-label="Featured photography">
+            <div class="hero-images">
+                <div class="hero-photo"><img src="/featured/new/1.webp" alt="Portrait of a person crouching on grass beside an American flag" width="1800" height="2173" fetchpriority="high" /></div>
+                <div class="hero-photo"><img src="/featured/new/2.webp" alt="Close-up of outstretched hands and a gold bracelet, with a portrait behind" width="1200" height="1800" /></div>
+                <div class="hero-photo"><img src="/featured/new/3.webp" alt="Portrait framed by an American flag and draped gold jewelry" width="1200" height="1800" /></div>
+            </div>
+        </section>
+        <div class="full-portfolio-arrow" id="collection-text" >
+            <div class="full-portfolio-text" >Full Collection</div>
+            
+            
+            <div class="full-portfolio-arrow-icon">
+                <a href="#gallery-start" id="scrollLink"><img src="/graphics/down_arrow.svg" alt="Down Arrow" loading="lazy"></a>
+            </div>
+
+        </div>
+        <!-- --- -->
+		
+		
+		
+		
+		<!-- --- -->
+		{shoots.map(s => <Shoot title={s.title} images={s.images} />)}
+
+
+
+
+        <div class="coming-soon-frame">
+            <div class="coming-soon-text">More Coming Soon!</div>
+        </div>
+        <SpeedInsights />
+        
+        
+          
+    </main>
+
+    
+
+
+</body>
+</html>
+
+<style is:global>
+    @font-face {
+        font-family: 'inter';
+        src: url('/graphics/fonts/InterVariable-Italic.ttf') format('truetype');
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'inter';
+        src: url('/graphics/fonts/InterVariable.ttf') format('truetype');
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+    }
+    body.new-portfolio {
+        min-height: 100vh;
+        background: #1e1e1e;
+        color: #ecebe7;
+        font-family: 'inter', sans-serif;
+    }
+    .new-portfolio .new-header {
+        position: sticky;
+        top: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        min-height: 0;
+        padding: 5px clamp(20px, 4vw, 64px);
+        background: #1e1e1e;
+        border-bottom: 1px solid rgb(236 235 231 / 16%);
+        font-size: clamp(16px, 2.25vw, 32px);
+        font-family: 'inter', sans-serif;
+        font-weight: 100;
+        line-height: 1.5;
+    }
+    .new-header .new-contact {
+        justify-self: start;
+        color: #ecebe7;
+        text-decoration: none;
+        padding-block: 0;
+    }
+    .new-header .new-contact:hover,
+    .new-header .new-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+    .new-header a:focus-visible {
+        outline: 1px solid #ecebe7;
+        outline-offset: 6px;
+    }
+    .new-header .new-logo { display: block; }
+    .new-header .new-logo img { display: block; width: 44px; height: auto; }
+    .new-header .new-nav {
+        display: flex;
+        justify-content: flex-end;
+        gap: clamp(20px, 3vw, 48px);
+        color: #ecebe7;
+    }
+    .new-header .new-nav a { color: inherit; text-decoration: none; padding-block: 0; }
+    .new-portfolio #collection-text { scroll-margin-top: 120px; }
+    .new-portfolio main { padding-top: 0; }
+    .new-portfolio .name-line,
+    .new-portfolio .buy-the-stickers { color: #ecebe7; }
+    .new-portfolio .new-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(16px, 4vw, 64px);
+        width: 86%;
+        max-width: 1600px;
+        margin: clamp(20px, 3vw, 48px) auto 0;
+    }
+    .new-hero .hero-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 24px); }
+    .new-hero .hero-photo { width: 100%; min-width: 0; aspect-ratio: 4 / 5; overflow: hidden; position: relative; background: #4a4a4a; }
+    .new-hero .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+    @media (max-width: 1024px) {
+        .new-portfolio .new-header .new-nav .new-design { display: none; }
+    }
+    @media (max-width: 640px) {
+        .new-portfolio .new-hero { width: 94%; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+        .new-hero .hero-images { grid-template-columns: minmax(0, 1fr); }
+        .new-hero .hero-photo:not(:first-child) { display: none; }
+        }
+    @media (max-width: 480px) {
+        .new-portfolio .new-header { font-size: 16px; }
+        .new-header .new-logo img { width: 40px; }
+        .new-header .new-nav { flex-direction: column; align-items: flex-end; gap: 0; }
+    }
+</style>
+

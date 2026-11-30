@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioImage } from '../lib/portfolio';
+interface Props {
+  src: PortfolioImage;
+  alt: string;
+  cover?: boolean;
+  loading?: 'eager' | 'lazy';
+  priority?: boolean;
+}
+const { src, alt, cover = false, loading = 'lazy', priority = false } = Astro.props;
+const maxWidth = cover ? 1200 : 2400;
+const width = typeof src === 'string' ? maxWidth : Math.min(src.width, maxWidth);
+const widths = [...new Set((cover ? [480, 800, 1200] : [960, 1600, 2400]).map(w => Math.min(w, width)))];
+---
+{typeof src === 'string' ? (
+  <img src={src} alt={alt} loading={loading} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+) : (
+  <Image src={src} alt={alt} format="webp" quality={85} width={width} widths={widths}
+    sizes={cover ? '(max-width: 440px) 94vw, 47vw' : '94vw'}
+    loading={loading} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+)}

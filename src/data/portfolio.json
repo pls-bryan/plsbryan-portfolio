@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "ant-modeling",
+    "title": "Ant C.",
+    "folder": "src/assets/folio_images/antmodeling",
+    "cover": "BryanAmmons_anthonymodeling-7.jpg"
+  },
+  {
+    "slug": "juneteenth",
+    "title": "we've already won.",
+    "folder": "src/assets/folio_images/juneteenth_all",
+    "cover": "june-30.jpg"
+  },
+  {
+    "slug": "12-05-2025-hats-off-mae",
+    "title": "hats off | mae",
+    "folder": "src/assets/folio_images/hatsoff_mae",
+    "cover": "select-1.jpg"
+  },
+  
+  {
+    "slug": "deva-rani",
+    "title": "Deva Rani",
+    "folder": "src/assets/folio_images/devarani",
+    "cover": "BryanAmmons_Deva_Interview-1.jpg"
+  },
+  
+  
+
+  {
+    "slug": "07-28-25-condo-on-a-cloud",
+    "title": "condo onna cloud",
+    "folder": "src/assets/folio_images/condoonnacloud",
+    "cover": "kdot_final-3.webp"
+  },
+  
+ 
+  {
+    "slug": "10-27-2025-match-energy-mae",
+    "title": "match energy | mae",
+    "folder": "src/assets/folio_images/matchenergy_mae",
+    "cover": "4.jpg"
+  },
+  {
+    "slug": "12-13-2025-have-a-nice-day-mae",
+    "title": "have a nice day | mae",
+    "folder": "src/assets/folio_images/haveaniceday_mae",
+    "cover": "2.jpg"
+  },
+  
+  {
+    "slug": "act-of-looking",
+    "title": "the act of looking.",
+    "folder": "src/assets/folio_images/artoflooking",
+    "cover": "Bryan_Ammons_ArtofLooking-10.jpg"
+  },
+  {
+    "slug": "11-06-2025-mr-money-asake",
+    "title": "11.06.2025 - mr. money || asake",
+    "folder": "src/assets/folio_images/asake",
+    "cover": "1.jpg"
+  },
+
+  {
+    "slug": "ezinne",
+    "title": "ezinne.",
+    "folder": "src/assets/folio_images/ezinne",
+    "cover": "1.webp"
+  },
+  {
+    "slug": "it-s-nicer-outside",
+    "title": "it's nicer outside",
+    "folder": "src/assets/folio_images/niceroutside",
+    "cover": "intree_finals-4.webp"
+  },
+  
+  {
+    "slug": "wyclef-jean",
+    "title": "Wyclef Jean",
+    "folder": "src/assets/folio_images/wyclef",
+    "cover": "BryanAmmons_WyclefJean-40.jpg"
+  },
+  
+  {
+    "slug": "12-25-2025-lupe-fiasco-religion-hip-hop",
+    "title": "Lupe Fiasco",
+    "folder": "src/assets/folio_images/lupefiasco",
+    "cover": "ig-1.webp"
+  },
+  
+  
+  {
+    "slug": "sable-hibiscus",
+    "title": "Sable Hibiscus",
+    "folder": "src/assets/folio_images/sablehibiscus",
+    "cover": "6.jpg"
+  },
+  
+  
+  
+  
+  {
+    "slug": "positively-beaming",
+    "title": "positively beaming",
+    "folder": "src/assets/folio_images/beaming",
+    "cover": "1.webp"
+  },
+  
+  {
+    "slug": "self-portrait",
+    "title": "enjoying my time | self portraiture",
+    "folder": "src/assets/folio_images/selfportrait",
+    "cover": "3.webp"
+  }
+]
