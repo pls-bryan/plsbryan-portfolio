@@ -1,17 +1,5 @@
 [
-  {
-    "slug": "12-13-2025-have-a-nice-day-mae",
-    "title": "have a nice day | mae",
-    "folder": "src/assets/folio_images/haveaniceday_mae",
-    "cover": "2.jpg"
-  },
   
-  {
-    "slug": "juneteenth",
-    "title": "we've already won.",
-    "folder": "src/assets/folio_images/juneteenth_all",
-    "cover": "june-3.jpg"
-  },
   {
     "slug": "ant-modeling",
     "title": "Ant C.",
@@ -19,10 +7,23 @@
     "cover": "BryanAmmons_anthonymodeling-7.jpg"
   },
   {
+    "slug": "juneteenth",
+    "title": "we've already won.",
+    "folder": "src/assets/folio_images/juneteenth_all",
+    "cover": "june-3.jpg"
+  },
+  
+  {
     "slug": "12-05-2025-hats-off-mae",
     "title": "hats off | mae",
     "folder": "src/assets/folio_images/hatsoff_mae",
     "cover": "select-1.jpg"
+  },
+  {
+    "slug": "12-13-2025-have-a-nice-day-mae",
+    "title": "have a nice day | mae",
+    "folder": "src/assets/folio_images/haveaniceday_mae",
+    "cover": "2.jpg"
   },
   
   {
