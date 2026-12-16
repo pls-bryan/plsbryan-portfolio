@@ -1,10 +1,10 @@
 [
   
   {
-    "slug": "ant-modeling",
-    "title": "Ant C.",
-    "folder": "src/assets/folio_images/antmodeling",
-    "cover": "BryanAmmons_anthonymodeling-7.jpg"
+    "slug": "i-love-boosters",
+    "title": "I LOVE BOOSTERS",
+    "folder": "src/assets/folio_images/iloveboosters",
+    "cover": "ilb-1.jpg"
   },
   {
     "slug": "juneteenth",
@@ -12,7 +12,12 @@
     "folder": "src/assets/folio_images/juneteenth_all",
     "cover": "june-3.jpg"
   },
-  
+  {
+    "slug": "ant-modeling",
+    "title": "Ant C.",
+    "folder": "src/assets/folio_images/antmodeling",
+    "cover": "BryanAmmons_anthonymodeling-7.jpg"
+  },
   {
     "slug": "12-05-2025-hats-off-mae",
     "title": "hats off | mae",
